@@ -2,7 +2,7 @@
 
 **A booking app a clinic would actually use.** Patients book a slot from their phone in under a minute, front-desk staff run the day’s queue live, and AI turns each patient’s notes into a summary a doctor can scan in seconds.
 
-> **Live demo:** `https://<your-app>.vercel.app` · **API docs:** `https://<your-api>.onrender.com/docs`
+> **Live demo:** `https://nabz-two.vercel.app` · **API docs:** `https://nabz-0jpi.onrender.com/docs`
 > **Staff demo login:** `staff@nabz.clinic` / `nabz@123` (there’s also a one-tap “Use demo login” button)
 
 | Phone booking | Staff queue with AI summary |
@@ -75,7 +75,7 @@ Run it yourself:
 
 ```bash
 # Against the live app (or http://localhost:8080). Cleans up after itself.
-node scripts/race-test.mjs https://<your-api>.onrender.com
+node scripts/race-test.mjs https://nabz-0jpi.onrender.com
 
 # JUnit + Testcontainers against a real PostgreSQL (needs Docker)
 cd backend && mvn test
