@@ -1,0 +1,24 @@
+# Render Blueprint for the API (Dashboard → New → Blueprint → pick this repo).
+# The database lives on Neon (free, no 30-day expiry) – paste its details below in the dashboard.
+services:
+  - type: web
+    name: nabz-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false # e.g. jdbc:postgresql://ep-xxx.ap-southeast-1.aws.neon.tech/nabz?sslmode=require
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false # your Vercel URL, e.g. https://nabz.vercel.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false # optional – without it the built-in keyword summariser is used
+      - key: DB_POOL_SIZE
+        value: "5"

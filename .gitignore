@@ -1,0 +1,16 @@
+# Java
+backend/target/
+*.class
+*.iml
+.idea/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/dev-dist/
+
+# Env & OS
+.env
+.env.local
+*.log
+.DS_Store

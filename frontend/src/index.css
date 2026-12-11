@@ -1,0 +1,123 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Nabz design tokens — "Sage & Clay"
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand */
+  --color-sage-50: #f1f6f3;
+  --color-sage-100: #dde9e3;
+  --color-sage-200: #bcd3c8;
+  --color-sage-300: #8fb3a3;
+  --color-sage-500: #4a7d6c;
+  --color-sage-600: #3a6a5b;
+  --color-sage-700: #2f5d50; /* primary */
+  --color-sage-800: #244a3f;
+  --color-sage-900: #1a362e;
+
+  --color-clay-50: #fcf1ec;
+  --color-clay-100: #f8dfd3;
+  --color-clay-200: #f3c9b6;
+  --color-clay-400: #e3916f;
+  --color-clay-500: #d9734e; /* accent – large text & icons only */
+  --color-clay-600: #b85a38; /* accent for small text */
+  --color-clay-700: #96472b;
+
+  --color-cream: #faf7f2;
+  --color-ink: #1f2421;
+  --color-stone: #6b7069;
+  --color-line: #e7e2d9;
+
+  /* Status */
+  --color-waiting: #e0a526;
+  --color-waiting-soft: #fdf3dc;
+  --color-consult: #7c5cc4;
+  --color-consult-soft: #efe9fb;
+  --color-done: #4a9b6e;
+  --color-done-soft: #e5f3ea;
+  --color-noshow: #9a9a94;
+  --color-noshow-soft: #efefec;
+  --color-urgent: #c62828;
+  --color-urgent-soft: #fdeaea;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(31 36 33 / 0.04), 0 4px 16px -4px rgb(31 36 33 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(31 36 33 / 0.06), 0 12px 32px -8px rgb(31 36 33 / 0.18);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-clay-400);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  /* striped look for slots someone else is holding */
+  .slot-held {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(217 115 78 / 0.12) 0 6px,
+      transparent 6px 12px
+    );
+  }
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Devanagari letters join into words; letter-spacing breaks them apart */
+html[lang='hi'] body * {
+  letter-spacing: normal !important;
+}
+
+@keyframes pulse-line {
+  0% { stroke-dashoffset: 120; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+.animate-pulse-line {
+  stroke-dasharray: 120;
+  animation: pulse-line 2.4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise {
+  animation: rise 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

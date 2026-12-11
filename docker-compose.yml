@@ -1,0 +1,36 @@
+# Local development: PostgreSQL + the Spring Boot API.
+#   docker compose up --build
+# Then run the frontend with:  cd frontend && npm install && npm run dev
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nabz
+      POSTGRES_USER: nabz
+      POSTGRES_PASSWORD: nabz
+    ports:
+      - "5432:5432"
+    volumes:
+      - nabz-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nabz"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/nabz
+      DATABASE_USERNAME: nabz
+      DATABASE_PASSWORD: nabz
+      ALLOWED_ORIGINS: http://localhost:5173,http://localhost:4173
+      JWT_SECRET: local-dev-secret-please-change-0123456789abcdef
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    ports:
+      - "8080:8080"
+
+volumes:
+  nabz-db:
